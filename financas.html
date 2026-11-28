@@ -667,7 +667,19 @@ body {
 .cc-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .cc-legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 
-.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modal-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.modal-row > * { min-width: 0; }
+input[type=date].modal-input, select.modal-input { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 44px; }
+.cc-card-cred { font-size: 11px; color: var(--c); margin-top: 6px; line-height: 1.45; }
+.cc-card-cred b { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.cc-total-geral.cred { background: var(--surface); border-color: var(--border); margin-top: -2px; }
+.cc-total-geral.cred span:last-child { color: var(--text); }
+.cc-item.cc-cred { border-style: dashed; }
+.cc-item.cc-cred .cc-item-val { color: var(--c); }
+.cc-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.cc-cat { padding: 6px 10px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; color: var(--text-dim); cursor: pointer; }
+.cc-cat.active { border-color: var(--c); color: var(--c); background: var(--c-soft); }
+.cc-av-dia { font-size: 10.5px; color: var(--text-faint); font-family: 'JetBrains Mono', monospace; margin: 10px 2px 5px; letter-spacing: .06em; text-transform: uppercase; }
 .seg { display: flex; gap: 6px; margin-bottom: 4px; }
 .seg-opt { flex: 1; padding: 9px 0; text-align: center; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; color: var(--text-dim); cursor: pointer; }
 .seg-opt.active { border-color: var(--c); color: var(--c); background: var(--c-soft); }
@@ -879,6 +891,19 @@ body {
     <div class="cc-chip" data-f="c6" onclick="setCartaoFiltro('c6')">C6</div>
   </div>
 
+  <button class="add-btn" style="margin-bottom:18px" onclick="openItemModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    Lançar compra ou assinatura
+  </button>
+
+  <div class="cc-section">
+    <div class="cc-sec-head">
+      <span class="cc-sec-title">Compras à vista</span>
+      <span class="cc-sec-sub" id="cc-av-sub">—</span>
+    </div>
+    <div id="cc-avulsas"></div>
+  </div>
+
   <div class="cc-section">
     <div class="cc-sec-head">
       <span class="cc-sec-title">Parcelados</span>
@@ -895,10 +920,6 @@ body {
     <div id="cc-recorrentes"></div>
   </div>
 
-  <button class="add-btn" onclick="openItemModal()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    Adicionar compra ou assinatura
-  </button>
 
   <div class="cc-section" style="margin-top:24px">
     <div class="cc-sec-head">
@@ -944,7 +965,7 @@ body {
 <!-- MODAL ITEM CARTÃO -->
 <div class="modal-overlay" id="item-overlay" onclick="closeItemModal(event)">
   <div class="modal">
-    <div class="modal-title">Novo item no cartão</div>
+    <div class="modal-title">Lançar no cartão</div>
     <div class="modal-label">Cartão</div>
     <div class="seg" id="seg-cartao">
       <div class="seg-opt active" data-v="bradesco" onclick="segPick('cartao','bradesco')">Bradesco · dia 6</div>
@@ -952,13 +973,28 @@ body {
     </div>
     <div class="modal-label">Tipo</div>
     <div class="seg" id="seg-tipo">
-      <div class="seg-opt active" data-v="parcelado" onclick="segPick('tipo','parcelado')">Parcelado</div>
+      <div class="seg-opt active" data-v="avulsa" onclick="segPick('tipo','avulsa')">À vista</div>
+      <div class="seg-opt" data-v="parcelado" onclick="segPick('tipo','parcelado')">Parcelado</div>
       <div class="seg-opt" data-v="recorrente" onclick="segPick('tipo','recorrente')">Assinatura</div>
     </div>
     <div class="modal-label">Descrição</div>
-    <input class="modal-input" id="item-desc" type="text" placeholder="Ex: Netflix, Shopee..." maxlength="50">
-    <div class="modal-label">Valor por mês (R$)</div>
+    <input class="modal-input" id="item-desc" type="text" placeholder="Ex: Mercado, iFood, Uber..." maxlength="50">
+    <div class="modal-label" id="item-valor-label">Valor (R$)</div>
     <input class="modal-input" id="item-valor" type="text" inputmode="decimal" placeholder="0,00">
+    <div id="item-av-row">
+      <div class="modal-row">
+        <div>
+          <div class="modal-label">Data da compra</div>
+          <input class="modal-input" id="item-data" type="date" onchange="sugerirFatura()">
+        </div>
+        <div>
+          <div class="modal-label">Entra na fatura de</div>
+          <select class="modal-input" id="item-fatura"></select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-label">Categoria</div>
+    <div class="cc-cats" id="item-cats"></div>
     <div class="modal-label">Observação (opcional)</div>
     <input class="modal-input" id="item-obs" type="text" placeholder="Ex: presente da mãe, curso de inglês..." maxlength="80">
     <div class="modal-row" id="item-parc-row">
@@ -1456,8 +1492,9 @@ async function excluirCategoria() {
 
 // ── cartões: parcelados e assinaturas ──
 const CARTOES = {
-  bradesco: { nome: 'Bradesco', venc: 6,  cor: '#FB7185' },
-  c6:       { nome: 'C6',       venc: 15, cor: '#93C5FD' },
+  // fecha = último dia de compra que ainda entra na fatura (aproximado pelas faturas)
+  bradesco: { nome: 'Bradesco', venc: 6,  fecha: 23, cor: '#FB7185' },
+  c6:       { nome: 'C6',       venc: 15, fecha: 7,  cor: '#93C5FD' },
 };
 const MESES_CURTO = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const CC_CACHE_KEY = 'meu-cartoes-v3';
@@ -1518,7 +1555,22 @@ let ccOnline = false;
 let ccLoaded = false;
 let ccFiltro = 'todos';
 let ccMes = faturaPadrao();
-const itemForm = { cartao: 'bradesco', tipo: 'parcelado' };
+const itemForm = { cartao: 'bradesco', tipo: 'avulsa', categoria: null };
+const CATEGORIAS_CC = ['Mercado','Restaurante','Delivery','Transporte','Farmácia','Saúde','Pets','Casa','Roupas','Beleza','Lazer','Educação','Compras','Outros'];
+
+// fatura em que uma compra feita em `dataISO` cai, pelo dia de fechamento do cartão
+function faturaDaCompra(cartao, dataISO) {
+  const c = CARTOES[cartao];
+  const [y, m, d] = dataISO.split('-').map(Number);
+  const base = `${y}-${String(m).padStart(2, '0')}`;
+  const depoisDoFechamento = d > c.fecha ? 1 : 0;
+  const venceNoMesSeguinte = c.venc < c.fecha ? 1 : 0;
+  return addMes(base, depoisDoFechamento + venceNoMesSeguinte);
+}
+function hojeISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
 
 function addMes(m, n) {
   const [y, mo] = m.split('-').map(Number);
@@ -1579,6 +1631,7 @@ function itemNaFatura(it, mes) {
     if (it.mes_ref && diffMes(it.mes_ref, mes) < 0) return null;
     return { valor: it.valor };
   }
+  if (it.tipo === 'avulsa') return it.mes_ref === mes ? { valor: it.valor } : null;
   const n = it.parcela_ref + diffMes(it.mes_ref, mes);
   if (n < 1 || n > it.total_parcelas) return null;
   const faltam = it.total_parcelas - n;
@@ -1586,14 +1639,19 @@ function itemNaFatura(it, mes) {
 }
 
 function totaisFatura(mes, cartao) {
-  let parc = 0, rec = 0;
+  // créditos (valores negativos, ex.: pagamento em duplicidade) ficam fora dos gastos
+  let parc = 0, rec = 0, av = 0, cred = 0;
   ccItens.forEach(it => {
     if (cartao && it.cartao !== cartao) return;
     const s = itemNaFatura(it, mes);
     if (!s) return;
-    if (it.tipo === 'parcelado') parc += s.valor; else rec += s.valor;
+    if (s.valor < 0) cred += s.valor;
+    else if (it.tipo === 'parcelado') parc += s.valor;
+    else if (it.tipo === 'avulsa') av += s.valor;
+    else rec += s.valor;
   });
-  return { parc, rec, total: parc + rec };
+  const total = parc + rec + av;
+  return { parc, rec, av, cred, total, aPagar: total + cred };
 }
 
 function fmtBRL2(v) {
@@ -1611,19 +1669,26 @@ function renderCartoes() {
     `Bradesco vence 06/${dd} · C6 vence 15/${dd}` + (ccOnline ? '' : ' · salvo neste aparelho');
 
   // visão geral por cartão
-  let geral = 0;
+  let geral = 0, geralPagar = 0, temCred = false;
   const cards = Object.entries(CARTOES).map(([k, c]) => {
     const t = totaisFatura(ccMes, k);
     geral += t.total;
+    geralPagar += Math.max(0, t.aPagar);
+    if (t.cred) temCred = true;
+    const credTxt = !t.cred ? '' : t.aPagar >= 0
+      ? `<div class="cc-card-cred">crédito <b>${fmtBRL2(t.cred)}</b> · a pagar <b>${fmtBRL2(t.aPagar)}</b></div>`
+      : `<div class="cc-card-cred">crédito <b>${fmtBRL2(t.cred)}</b> · fatura zerada<br>sobra de crédito <b>${fmtBRL2(-t.aPagar)}</b></div>`;
     return `<div class="cc-card" style="--k:${c.cor}">
       <div class="cc-card-name"><span class="cc-dot"></span>${c.nome}</div>
       <div class="cc-card-venc">vence dia ${c.venc}</div>
       <div class="cc-card-total">${fmtBRL2(t.total)}</div>
-      <div class="cc-card-split">parcelas <b>${fmtBRL2(t.parc)}</b><br>assinaturas <b>${fmtBRL2(t.rec)}</b></div>
+      <div class="cc-card-split">à vista <b>${fmtBRL2(t.av)}</b><br>parcelas <b>${fmtBRL2(t.parc)}</b><br>assinaturas <b>${fmtBRL2(t.rec)}</b></div>
+      ${credTxt}
     </div>`;
   }).join('');
   document.getElementById('cc-overview').innerHTML = cards +
-    `<div class="cc-total-geral"><span>Já comprometido nesta fatura</span><span>${fmtBRL2(geral)}</span></div>`;
+    `<div class="cc-total-geral"><span>Gastos desta fatura até agora</span><span>${fmtBRL2(geral)}</span></div>` +
+    (temCred ? `<div class="cc-total-geral cred"><span>A pagar, já com os créditos</span><span>${fmtBRL2(geralPagar)}</span></div>` : '');
 
   document.querySelectorAll('#cc-filter .cc-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.f === ccFiltro));
 
@@ -1631,6 +1696,51 @@ function renderCartoes() {
     .filter(it => ccFiltro === 'todos' || it.cartao === ccFiltro)
     .map(it => ({ it, s: itemNaFatura(it, ccMes) }))
     .filter(x => x.s);
+
+  // compras à vista — por data, mais recentes primeiro
+  const av = visiveis.filter(x => x.it.tipo === 'avulsa' && x.s.valor >= 0)
+    .sort((a, b) => String(b.it.data_compra || '').localeCompare(String(a.it.data_compra || '')));
+  const totAv = av.reduce((a, x) => a + x.s.valor, 0);
+  document.getElementById('cc-av-sub').textContent = av.length ? `${av.length} · ${fmtBRL2(totAv)}` : '';
+  let diaAnt = null;
+  document.getElementById('cc-avulsas').innerHTML = av.length ? av.map(({ it, s }) => {
+    const c = CARTOES[it.cartao];
+    const dia = it.data_compra || '';
+    const cab = dia !== diaAnt ? `<div class="cc-av-dia">${dia ? dia.split('-').reverse().slice(0, 2).join('/') : 'sem data'}</div>` : '';
+    diaAnt = dia;
+    return `${cab}<div class="cc-item" style="--k:${c.cor}">
+      <div class="cc-bar-k"></div>
+      <div class="cc-item-main">
+        <div class="cc-item-top">
+          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
+          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
+        </div>
+        <div class="cc-item-meta">
+          <span>${escHTML(it.categoria || 'Compra')} <span class="tag">· ${c.nome}</span></span>
+        </div>
+        ${obsInput(it)}
+      </div>
+      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>`;
+  }).join('') : '<div class="cc-empty">Nenhuma compra à vista lançada nesta fatura</div>';
+  const creds = visiveis.filter(x => x.s.valor < 0);
+  if (creds.length) document.getElementById('cc-avulsas').innerHTML += creds.map(({ it, s }) => `
+    <div class="cc-item cc-cred" style="--k:${CARTOES[it.cartao].cor}">
+      <div class="cc-bar-k"></div>
+      <div class="cc-item-main">
+        <div class="cc-item-top">
+          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
+          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
+        </div>
+        <div class="cc-item-meta"><span>Crédito <span class="tag">· ${CARTOES[it.cartao].nome}</span></span><span>não conta como gasto</span></div>
+        ${obsInput(it)}
+      </div>
+      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>`).join('');
 
   // parcelados — ordenados pelos que terminam primeiro
   const parc = visiveis.filter(x => x.it.tipo === 'parcelado')
@@ -1708,7 +1818,7 @@ function renderCartoes() {
     </div>`).join('') +
     `<div class="cc-legend">${Object.entries(CARTOES).filter(([k]) => ccFiltro === 'todos' || k === ccFiltro)
       .map(([, c]) => `<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join('')}
-      <span style="color:var(--text-faint)">parcelas + assinaturas, sem compras novas</span></div>`;
+      <span style="color:var(--text-faint)">tudo o que já foi lançado em cada fatura</span></div>`;
 }
 
 function navFatura(dir) { ccMes = addMes(ccMes, dir); renderCartoes(); }
@@ -1717,11 +1827,36 @@ function setCartaoFiltro(f) { ccFiltro = f; renderCartoes(); }
 function segPick(campo, v) {
   itemForm[campo] = v;
   document.querySelectorAll(`#seg-${campo} .seg-opt`).forEach(o => o.classList.toggle('active', o.dataset.v === v));
-  if (campo === 'tipo') document.getElementById('item-parc-row').style.display = v === 'parcelado' ? '' : 'none';
+  if (campo === 'tipo') {
+    document.getElementById('item-parc-row').style.display = v === 'parcelado' ? '' : 'none';
+    document.getElementById('item-av-row').style.display = v === 'avulsa' ? '' : 'none';
+    document.getElementById('item-valor-label').textContent = v === 'avulsa' ? 'Valor (R$)' : v === 'parcelado' ? 'Valor da parcela (R$)' : 'Valor por mês (R$)';
+  }
+  if (campo === 'cartao' && document.getElementById('item-data').value) sugerirFatura();
+}
+
+function renderCats() {
+  document.getElementById('item-cats').innerHTML = CATEGORIAS_CC.map(c =>
+    `<span class="cc-cat ${itemForm.categoria === c ? 'active' : ''}" onclick="itemForm.categoria = itemForm.categoria === '${c}' ? null : '${c}'; renderCats()">${c}</span>`).join('');
+}
+
+// preenche "Entra na fatura de" com a fatura calculada e as vizinhas
+function sugerirFatura() {
+  const data = document.getElementById('item-data').value || hojeISO();
+  const sug = faturaDaCompra(itemForm.cartao, data);
+  const sel = document.getElementById('item-fatura');
+  sel.innerHTML = [-1, 0, 1, 2].map(n => addMes(sug, n)).map(m => {
+    const [y, mo] = m.split('-').map(Number);
+    return `<option value="${m}" ${m === sug ? 'selected' : ''}>${MESES_PT[mo-1]} ${y}${m === sug ? ' ✓' : ''}</option>`;
+  }).join('');
 }
 function openItemModal() {
   segPick('cartao', ccFiltro === 'c6' ? 'c6' : 'bradesco');
-  segPick('tipo', 'parcelado');
+  segPick('tipo', 'avulsa');
+  itemForm.categoria = null;
+  renderCats();
+  document.getElementById('item-data').value = hojeISO();
+  sugerirFatura();
   document.getElementById('item-desc').value = '';
   document.getElementById('item-valor').value = '';
   document.getElementById('item-obs').value = '';
@@ -1741,7 +1876,11 @@ async function confirmarItem() {
   if (!descricao) { document.getElementById('item-desc').focus(); return; }
   if (!(valor > 0)) { document.getElementById('item-valor').focus(); return; }
   const item = { cartao: itemForm.cartao, tipo: itemForm.tipo, descricao, valor, mes_ref: ccMes,
-    parcela_ref: null, total_parcelas: null, categoria: null, observacao: document.getElementById('item-obs').value.trim() || null, ativo: true };
+    parcela_ref: null, total_parcelas: null, categoria: itemForm.categoria, observacao: document.getElementById('item-obs').value.trim() || null, ativo: true };
+  if (item.tipo === 'avulsa') {
+    item.data_compra = document.getElementById('item-data').value || hojeISO();
+    item.mes_ref = document.getElementById('item-fatura').value || faturaDaCompra(item.cartao, item.data_compra);
+  }
   if (item.tipo === 'parcelado') {
     const pa = parseInt(document.getElementById('item-pa').value, 10);
     const tp = parseInt(document.getElementById('item-tp').value, 10);
@@ -1757,8 +1896,13 @@ async function confirmarItem() {
     }
     ccLocalSave();
     document.getElementById('item-overlay').classList.remove('open');
+    if (item.tipo === 'avulsa' && item.mes_ref !== ccMes) {
+      ccMes = item.mes_ref;
+      toast(`Lançada na fatura de ${MESES_PT[Number(item.mes_ref.slice(5)) - 1].toLowerCase()}`);
+    } else {
+      toast('Lançado');
+    }
     renderCartoes();
-    toast('Item adicionado');
   } catch(e) {
     toast('Erro ao adicionar');
   }
