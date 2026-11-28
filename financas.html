@@ -670,6 +670,39 @@ body {
 .modal-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
 .modal-row > * { min-width: 0; }
 input[type=date].modal-input, select.modal-input { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 44px; }
+.obj-plano { background: linear-gradient(160deg, var(--c-soft), transparent 70%), var(--surface); border: 1px solid var(--c-mid); border-radius: 18px; padding: 16px; }
+.obj-plano-top { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.obj-plano-top span { font-size: 12px; color: var(--text-dim); }
+.obj-plano-top b { font-size: 28px; font-family: 'JetBrains Mono', monospace; font-weight: 500; color: var(--c); letter-spacing: -.03em; }
+.obj-plano-top b.neg { color: var(--danger); }
+.obj-plano-top small { font-size: 13px; color: var(--text-dim); margin-left: 2px; }
+.obj-linha { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-dim); padding: 3px 0; }
+.obj-linha span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--text); }
+.obj-sep { height: 1px; background: var(--border); margin: 8px 0; }
+.obj-veredito { font-size: 13px; border-radius: 12px; padding: 10px 12px; margin-top: 10px; line-height: 1.45; }
+.obj-veredito.ok { background: rgba(110,231,183,.08); border: 1px solid rgba(110,231,183,.25); }
+.obj-veredito.acima { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.3); }
+.obj-nota { font-size: 11px; color: var(--text-faint); margin-top: 10px; line-height: 1.45; }
+.obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+.obj-card.feito { opacity: .7; }
+.obj-card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.obj-nome { font-size: 16px; font-weight: 600; }
+.obj-meta { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+.obj-mensal { font-size: 13.5px; margin-top: 10px; }
+.obj-mensal b { color: var(--c); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.obj-sim { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--text-dim); }
+.obj-sim .modal-input { width: 110px; padding: 7px 10px; margin: 0; }
+.obj-sim-res { font-size: 12.5px; color: var(--text); margin-top: 6px; min-height: 1px; }
+.obj-sim-res b { color: var(--c); }
+.obj-atalhos { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 10px; }
+.obj-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dim); margin: 6px 0 10px; cursor: pointer; }
+.obj-check input { accent-color: var(--c); width: 16px; height: 16px; }
+input[type=month].modal-input { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 44px; }
+.cc-alerta { grid-column: 1 / -1; font-size: 12.5px; border-radius: 14px; padding: 11px 14px; line-height: 1.45; }
+.cc-alerta.ok { background: rgba(110,231,183,.07); border: 1px solid rgba(110,231,183,.22); color: var(--text-dim); }
+.cc-alerta.atencao { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.3); }
+.cc-alerta.acima { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.35); }
+#obj-modal { max-height: 88dvh; overflow-y: auto; }
 .cc-card-cred { font-size: 11px; color: var(--c); margin-top: 6px; line-height: 1.45; }
 .cc-card-cred b { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
 .cc-total-geral.cred { background: var(--surface); border-color: var(--border); margin-top: -2px; }
@@ -794,6 +827,7 @@ input[type=date].modal-input, select.modal-input { min-width: 0; -webkit-appeara
   <div class="nav-tab active" onclick="switchView('mensal')">Mês</div>
   <div class="nav-tab" onclick="switchView('anual')">Ano</div>
   <div class="nav-tab" onclick="switchView('cartoes')">Cartões</div>
+  <div class="nav-tab" onclick="switchView('objetivos')">Objetivos</div>
 </div>
 
 <!-- VIEW MENSAL -->
@@ -930,6 +964,16 @@ input[type=date].modal-input, select.modal-input { min-width: 0; -webkit-appeara
   </div>
 </div>
 
+<!-- VIEW OBJETIVOS -->
+<div id="view-objetivos" style="display:none">
+  <div id="obj-content"></div>
+</div>
+
+<!-- MODAL OBJETIVO -->
+<div class="modal-overlay" id="obj-overlay" onclick="fecharObjModal(event)">
+  <div class="modal" id="obj-modal"></div>
+</div>
+
 <!-- SUMMARY BAR -->
 <div class="summary-bar" id="summary-bar">
   <div class="sum-item">
@@ -1022,6 +1066,7 @@ input[type=date].modal-input, select.modal-input { min-width: 0; -webkit-appeara
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<script src="/js/financas-core.js"></script>
 <script>
 const SB_URL = 'https://dfeubhkpuiwodpadysmi.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmZXViaGtwdWl3b2RwYWR5c21pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3Njc3MTIsImV4cCI6MjA5ODM0MzcxMn0.2F1wNafW510GmUiYQH0O6HvO97eB-4N0G8GEk0pVOQ8';
@@ -1388,14 +1433,16 @@ function renderAnual(ano, meses) {
 
 // ── view switch ──
 function switchView(v) {
-  const views = ['mensal','anual','cartoes'];
+  const views = ['mensal','anual','cartoes','objetivos'];
   document.querySelectorAll('.nav-tab').forEach((t,i) => t.classList.toggle('active', views[i] === v));
   document.getElementById('view-mensal').style.display  = v === 'mensal'  ? '' : 'none';
   document.getElementById('view-anual').style.display   = v === 'anual'   ? '' : 'none';
   document.getElementById('view-cartoes').style.display = v === 'cartoes' ? 'block' : 'none';
-  document.getElementById('summary-bar').style.display  = v === 'cartoes' ? 'none' : '';
+  document.getElementById('view-objetivos').style.display = v === 'objetivos' ? 'block' : 'none';
+  document.getElementById('summary-bar').style.display  = v === 'cartoes' || v === 'objetivos' ? 'none' : '';
   if (v === 'anual') loadAnual();
   if (v === 'cartoes') loadCartoes();
+  if (v === 'objetivos') loadObjetivos();
 }
 
 // ── add categoria modal ──
@@ -1604,6 +1651,8 @@ function ccLocalLoad() {
 }
 
 async function loadCartoes() {
+  // o plano dos objetivos alimenta o alerta da fatura; carrega em paralelo
+  if (!plano) carregarPlano().then(() => { if (document.getElementById('view-cartoes').style.display !== 'none') renderCartoes(); }).catch(() => {});
   if (!ccLoaded) {
     try {
       let rows = await sb('cartao_itens?ativo=eq.true&order=created_at.asc');
@@ -1688,7 +1737,8 @@ function renderCartoes() {
   }).join('');
   document.getElementById('cc-overview').innerHTML = cards +
     `<div class="cc-total-geral"><span>Gastos desta fatura até agora</span><span>${fmtBRL2(geral)}</span></div>` +
-    (temCred ? `<div class="cc-total-geral cred"><span>A pagar, já com os créditos</span><span>${fmtBRL2(geralPagar)}</span></div>` : '');
+    (temCred ? `<div class="cc-total-geral cred"><span>A pagar, já com os créditos</span><span>${fmtBRL2(geralPagar)}</span></div>` : '') +
+    alertaCartoesHTML(geral);
 
   document.querySelectorAll('#cc-filter .cc-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.f === ccFiltro));
 
@@ -1944,6 +1994,279 @@ async function removerItem(id) {
   } catch(e) {
     toast('Erro ao remover');
   }
+}
+
+// ── objetivos ──
+const F = window.FinCore;
+const MESES_MEDIA = 6;
+let plano = null;          // { medias, porMes, meses, objetivos, aportes, economia, limite }
+let planoCarregando = null;
+
+function mesAtualFin() { return mesHoje(); }
+
+async function carregarPlano(forcar) {
+  if (plano && !forcar) return plano;
+  if (planoCarregando) return planoCarregando;
+  planoCarregando = (async () => {
+    const atual = mesAtualFin();
+    const meses = Array.from({ length: MESES_MEDIA }, (_, i) => F.addMes(atual, i - MESES_MEDIA));
+    if (!categorias.length) { try { await loadCategorias(); } catch (e) {} }
+    const [gastos, objetivos, aportes] = await Promise.all([
+      sb(`gastos?mes_ano=in.(${meses.join(',')})`),
+      sb('objetivos?ativo=eq.true&order=ordem.asc,created_at.asc'),
+      sb('objetivos_aportes?order=data.desc'),
+    ]);
+    const porMes = F.totaisPorMes(categorias, gastos || [], meses);
+    const medias = F.mediasMensais(porMes);
+    plano = { meses, porMes, medias, objetivos: objetivos || [], aportes: aportes || [] };
+    recalcularPlano();
+    return plano;
+  })();
+  try { return await planoCarregando; } finally { planoCarregando = null; }
+}
+
+function guardadoDe(obj) {
+  return Number(obj.guardado_inicial || 0) +
+    plano.aportes.filter(a => a.objetivo_id === obj.id).reduce((s, a) => s + Number(a.valor), 0);
+}
+
+function recalcularPlano() {
+  const atual = mesAtualFin();
+  plano.itens = plano.objetivos.map(o => ({ o, ...F.planoObjetivo({ ...o, guardado: guardadoDe(o) }, atual), guardado: guardadoDe(o) }));
+  plano.economia = plano.itens.filter(x => !x.o.concluido_em).reduce((s, x) => s + x.mensal, 0);
+  plano.limite = F.limiteCartoes(plano.medias, plano.economia);
+}
+
+function fmtInt(v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+function mesAnoTxt(m) { const [y, mo] = m.split('-').map(Number); return `${MESES_PT[mo - 1].toLowerCase()}/${y}`; }
+
+async function loadObjetivos() {
+  const el = document.getElementById('obj-content');
+  if (!plano) el.innerHTML = '<div class="loading" style="display:flex"><div class="spinner"></div><span>Calculando...</span></div>';
+  try {
+    await carregarPlano();
+    renderObjetivos();
+  } catch (e) {
+    el.innerHTML = '<div class="cc-empty">Não consegui carregar agora. Confira a internet.</div>';
+  }
+}
+
+function renderObjetivos() {
+  const { medias, economia, limite, itens } = plano;
+  const diff = limite - medias.cartao;
+  const nMeses = medias.meses.length;
+  const resumo = `
+    <div class="obj-plano">
+      <div class="obj-plano-top">
+        <span>Gasto máximo nos cartões</span>
+        <b class="${limite > 0 ? '' : 'neg'}">${fmtInt(limite)}<small>/mês</small></b>
+      </div>
+      <div class="obj-linha"><span>Renda média</span><span>${fmtInt(medias.renda)}</span></div>
+      <div class="obj-linha"><span>− Gastos fixos (sem cartão)</span><span>${fmtInt(medias.fixo)}</span></div>
+      <div class="obj-linha"><span>− Economia para os objetivos</span><span>${fmtInt(economia)}</span></div>
+      <div class="obj-sep"></div>
+      <div class="obj-linha"><span>Média atual nos cartões</span><span>${fmtInt(medias.cartao)}</span></div>
+      <div class="obj-veredito ${diff >= 0 ? 'ok' : 'acima'}">${diff >= 0
+        ? `Dá para cumprir os objetivos e ainda sobram <b>${fmtInt(diff)}</b> por mês 💚`
+        : `Para cumprir os objetivos, os cartões precisam baixar <b>${fmtInt(-diff)}</b> por mês em média.`}</div>
+      <div class="obj-nota">Médias de ${nMeses} ${nMeses === 1 ? 'mês' : 'meses'} da aba Mês (${medias.meses.map(m => mesCurto(m)).join(', ')}).
+        "Cartão fixo" conta como cartão; "Guardar" não conta como gasto (em média você já guarda ${fmtInt(medias.guardar)}/mês).</div>
+    </div>`;
+
+  const lista = itens.length ? itens.map(({ o, falta, meses, mensal, progresso, guardado }) => {
+    const fim = o.data_alvo.slice(0, 7);
+    return `<div class="obj-card ${o.concluido_em ? 'feito' : ''}">
+      <div class="obj-card-top">
+        <div>
+          <div class="obj-nome">${escHTML(o.nome)} <span class="cc-badge" style="margin-left:4px">${o.tipo === 'compra' ? 'compra' : 'valor'}</span></div>
+          <div class="obj-meta">${fmtInt(o.valor_alvo)} até ${mesAnoTxt(fim)}${o.prazo_estimado ? ' · <i>prazo estimado</i>' : ''}${Number(o.rendimento_aa) ? ` · rende ${Number(o.rendimento_aa)}% a.a.` : ''}</div>
+        </div>
+        <button class="cc-del" onclick="abrirObjetivo('${o.id}')" aria-label="Editar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        </button>
+      </div>
+      <div class="cc-prog" style="margin-top:10px;height:6px"><div style="width:${Math.round(progresso * 100)}%;background:var(--c)"></div></div>
+      <div class="obj-meta" style="display:flex;justify-content:space-between;margin-top:5px">
+        <span>${fmtInt(guardado)} guardados · ${Math.round(progresso * 100)}%</span><span>faltam ${fmtInt(falta)}</span>
+      </div>
+      ${o.concluido_em ? `<div class="obj-veredito ok">Objetivo concluído em ${o.concluido_em.split('-').reverse().join('/')} 🎉</div>` : `
+      <div class="obj-mensal">Guardar <b>${fmtBRL2(mensal)}</b> por mês, por ${meses} ${meses === 1 ? 'mês' : 'meses'}</div>
+      <div class="obj-sim">
+        <span>E se eu guardar</span>
+        <input class="modal-input" type="text" inputmode="decimal" placeholder="${Math.round(mensal)}" oninput="simular('${o.id}', this.value)">
+        <span>/mês?</span>
+      </div>
+      <div class="obj-sim-res" id="sim-${o.id}"></div>
+      <button class="add-btn" style="margin-top:10px" onclick="abrirAporte('${o.id}')">+ Registrar depósito</button>`}
+    </div>`;
+  }).join('') : '<div class="cc-empty">Nenhum objetivo ainda. Que tal criar o primeiro?</div>';
+
+  document.getElementById('obj-content').innerHTML = `
+    ${resumo}
+    <div class="cc-sec-head" style="margin-top:22px"><span class="cc-sec-title">Objetivos</span><span class="cc-sec-sub">${fmtBRL2(economia)}/mês</span></div>
+    ${lista}
+    <button class="add-btn" style="margin-top:12px" onclick="abrirObjetivo()">+ Novo objetivo</button>`;
+}
+
+function parseValor(v) { return parseFloat(String(v).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); }
+
+function simular(id, v) {
+  const el = document.getElementById(`sim-${id}`);
+  const x = plano.itens.find(i => i.o.id === id);
+  const aporte = parseValor(v);
+  if (!(aporte > 0)) { el.innerHTML = ''; return; }
+  const n = F.mesesParaAtingir(x.falta, aporte, Number(x.o.rendimento_aa) || 0);
+  const chega = F.addMes(mesAtualFin(), n);
+  const delta = n - x.meses;
+  el.innerHTML = `Você chega lá em <b>${n} ${n === 1 ? 'mês' : 'meses'}</b> (${mesAnoTxt(chega)})${delta < 0 ? `, ${-delta} antes do prazo ✨` : delta > 0 ? `, ${delta} depois do prazo` : ', bem no prazo'}.`;
+}
+
+// ── janela de objetivo ──
+function abrirObjModal(html) {
+  document.getElementById('obj-modal').innerHTML = html;
+  document.getElementById('obj-overlay').classList.add('open');
+}
+function fecharObjModal(event) {
+  if (event && event.target !== document.getElementById('obj-overlay')) return;
+  document.getElementById('obj-overlay').classList.remove('open');
+}
+
+let objForm = null;
+function abrirObjetivo(id) {
+  const o = id ? plano.objetivos.find(x => x.id === id) : null;
+  objForm = { tipo: o?.tipo || 'compra', estimado: o ? o.prazo_estimado : false };
+  const alvo = o ? o.data_alvo.slice(0, 7) : F.addMes(mesAtualFin(), 12);
+  abrirObjModal(`
+    <div class="modal-title">${o ? 'Editar objetivo' : 'Novo objetivo'}</div>
+    <div class="modal-label">Tipo</div>
+    <div class="seg" id="obj-tipo">
+      <div class="seg-opt ${objForm.tipo === 'compra' ? 'active' : ''}" data-v="compra" onclick="objPick('tipo','compra')">Compra</div>
+      <div class="seg-opt ${objForm.tipo === 'valor' ? 'active' : ''}" data-v="valor" onclick="objPick('tipo','valor')">Juntar um valor</div>
+    </div>
+    <div class="modal-label">Nome</div>
+    <input class="modal-input" id="obj-nome" maxlength="50" placeholder="Ex: Carro, Reserva de emergência" value="${escHTML(o?.nome || '')}">
+    <div class="modal-row">
+      <div><div class="modal-label">Valor (R$)</div><input class="modal-input" id="obj-valor" inputmode="decimal" placeholder="100.000" value="${o ? Number(o.valor_alvo).toLocaleString('pt-BR') : ''}"></div>
+      <div><div class="modal-label">Até quando</div><input class="modal-input" id="obj-data" type="month" value="${alvo}"></div>
+    </div>
+    <div class="obj-atalhos">${[1, 2, 3, 5].map(a => `<span class="cc-cat" onclick="document.getElementById('obj-data').value='${F.addMes(mesAtualFin(), a * 12)}'">em ${a} ${a === 1 ? 'ano' : 'anos'}</span>`).join('')}</div>
+    <label class="obj-check"><input type="checkbox" id="obj-est" ${objForm.estimado ? 'checked' : ''}> Prazo estimado (é uma simulação)</label>
+    <div class="modal-row">
+      <div><div class="modal-label">Já tenho guardado (R$)</div><input class="modal-input" id="obj-ini" inputmode="decimal" placeholder="0" value="${o && Number(o.guardado_inicial) ? Number(o.guardado_inicial).toLocaleString('pt-BR') : ''}"></div>
+      <div><div class="modal-label">Rendimento (% ao ano)</div><input class="modal-input" id="obj-rend" inputmode="decimal" placeholder="0" value="${o && Number(o.rendimento_aa) ? String(o.rendimento_aa).replace('.', ',') : ''}"></div>
+    </div>
+    <div class="obj-nota" style="margin-top:6px">Rendimento é opcional. Ex.: uma aplicação perto de 100% do CDI rende em torno de 10% a.a. e diminui o quanto você precisa guardar.</div>
+    ${o ? `<label class="obj-check"><input type="checkbox" id="obj-feito" ${o.concluido_em ? 'checked' : ''}> Objetivo concluído</label>` : ''}
+    <div class="modal-actions">
+      ${o ? `<button class="btn btn-ghost" style="color:var(--danger)" onclick="excluirObjetivo('${o.id}')">Excluir</button>` : `<button class="btn btn-ghost" onclick="fecharObjModal()">Cancelar</button>`}
+      <button class="btn btn-primary" onclick="salvarObjetivo(${o ? `'${o.id}'` : 'null'})">Salvar</button>
+    </div>`);
+}
+
+function objPick(campo, v) {
+  objForm[campo] = v;
+  document.querySelectorAll(`#obj-${campo} .seg-opt`).forEach(x => x.classList.toggle('active', x.dataset.v === v));
+}
+
+async function salvarObjetivo(id) {
+  const nome = document.getElementById('obj-nome').value.trim();
+  const valor = parseValor(document.getElementById('obj-valor').value);
+  const mes = document.getElementById('obj-data').value;
+  if (!nome) return document.getElementById('obj-nome').focus();
+  if (!(valor > 0)) return document.getElementById('obj-valor').focus();
+  if (!mes) return document.getElementById('obj-data').focus();
+  const dados = {
+    nome, tipo: objForm.tipo, valor_alvo: valor, data_alvo: `${mes}-01`,
+    prazo_estimado: document.getElementById('obj-est').checked,
+    guardado_inicial: parseValor(document.getElementById('obj-ini').value) || 0,
+    rendimento_aa: parseValor(document.getElementById('obj-rend').value) || 0,
+  };
+  const feito = document.getElementById('obj-feito');
+  if (feito) dados.concluido_em = feito.checked ? (plano.objetivos.find(o => o.id === id)?.concluido_em || new Date().toISOString().slice(0, 10)) : null;
+  try {
+    if (id) {
+      const [r] = await sb(`objetivos?id=eq.${id}&select=*`, { method: 'PATCH', prefer: 'return=representation', body: JSON.stringify(dados) });
+      Object.assign(plano.objetivos.find(o => o.id === id), r);
+    } else {
+      const [r] = await sb('objetivos?select=*', { method: 'POST', prefer: 'return=representation', body: JSON.stringify({ ...dados, ordem: plano.objetivos.length }) });
+      plano.objetivos.push(r);
+    }
+    recalcularPlano();
+    fecharObjModal();
+    renderObjetivos();
+    toast('Objetivo salvo');
+  } catch (e) { toast('Erro ao salvar objetivo'); }
+}
+
+async function excluirObjetivo(id) {
+  const o = plano.objetivos.find(x => x.id === id);
+  if (!confirm(`Excluir o objetivo "${o.nome}"? Os depósitos dele também saem.`)) return;
+  try {
+    await sb(`objetivos?id=eq.${id}`, { method: 'DELETE' });
+    plano.objetivos = plano.objetivos.filter(x => x.id !== id);
+    plano.aportes = plano.aportes.filter(a => a.objetivo_id !== id);
+    recalcularPlano();
+    fecharObjModal();
+    renderObjetivos();
+    toast('Objetivo excluído');
+  } catch (e) { toast('Erro ao excluir'); }
+}
+
+function abrirAporte(id) {
+  const o = plano.objetivos.find(x => x.id === id);
+  const deps = plano.aportes.filter(a => a.objetivo_id === id);
+  const x = plano.itens.find(i => i.o.id === id);
+  abrirObjModal(`
+    <div class="modal-title">Depósito · ${escHTML(o.nome)}</div>
+    <div class="modal-row">
+      <div><div class="modal-label">Valor (R$)</div><input class="modal-input" id="ap-valor" inputmode="decimal" placeholder="${Math.round(x.mensal)}"></div>
+      <div><div class="modal-label">Data</div><input class="modal-input" id="ap-data" type="date" value="${new Date().toISOString().slice(0, 10)}"></div>
+    </div>
+    ${deps.length ? `<div class="modal-label" style="margin-top:12px">Depósitos anteriores</div>
+      ${deps.slice(0, 8).map(a => `<div class="obj-linha"><span>${a.data.split('-').reverse().join('/')}</span><span>${fmtBRL2(Number(a.valor))} <span class="cc-del" style="display:inline-flex;width:auto;height:auto" onclick="excluirAporte('${a.id}','${id}')">✕</span></span></div>`).join('')}` : ''}
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="fecharObjModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarAporte('${id}')">Registrar</button>
+    </div>`);
+  setTimeout(() => document.getElementById('ap-valor')?.focus(), 100);
+}
+
+async function salvarAporte(id) {
+  const valor = parseValor(document.getElementById('ap-valor').value);
+  if (!(valor > 0)) return document.getElementById('ap-valor').focus();
+  try {
+    const [r] = await sb('objetivos_aportes?select=*', { method: 'POST', prefer: 'return=representation',
+      body: JSON.stringify({ objetivo_id: id, valor, data: document.getElementById('ap-data').value }) });
+    plano.aportes.unshift(r);
+    recalcularPlano();
+    fecharObjModal();
+    renderObjetivos();
+    toast('Depósito registrado. Um passo mais perto! 🐷');
+  } catch (e) { toast('Erro ao registrar'); }
+}
+
+async function excluirAporte(apId, objId) {
+  if (!confirm('Excluir este depósito?')) return;
+  try {
+    await sb(`objetivos_aportes?id=eq.${apId}`, { method: 'DELETE' });
+    plano.aportes = plano.aportes.filter(a => a.id !== apId);
+    recalcularPlano();
+    renderObjetivos();
+    abrirAporte(objId);
+  } catch (e) { toast('Erro ao excluir'); }
+}
+
+// alerta da fatura (aba Cartões)
+function alertaCartoesHTML(gastoFatura) {
+  if (!plano || !plano.objetivos.length) return '';
+  const a = F.alertaFatura(gastoFatura, plano.limite);
+  if (a.nivel === 'sem_limite') {
+    return `<div class="cc-alerta acima">Com a renda e os gastos fixos atuais, não sobra espaço para os cartões e os objetivos juntos. Vale rever os prazos na aba Objetivos.</div>`;
+  }
+  const pct = Math.round(a.pct * 100);
+  if (a.nivel === 'acima') return `<div class="cc-alerta acima">⚠️ Esta fatura passou do gasto máximo para os seus objetivos: <b>${fmtBRL2(gastoFatura)}</b> de <b>${fmtInt(plano.limite)}</b> (${pct}%). Passou <b>${fmtBRL2(gastoFatura - plano.limite)}</b>.</div>`;
+  if (a.nivel === 'atencao') return `<div class="cc-alerta atencao">Atenção: esta fatura já está em <b>${pct}%</b> do gasto máximo (${fmtInt(plano.limite)}). Restam <b>${fmtBRL2(plano.limite - gastoFatura)}</b>.</div>`;
+  return `<div class="cc-alerta ok">Dentro do plano: ${pct}% do gasto máximo (${fmtInt(plano.limite)}). Restam ${fmtBRL2(plano.limite - gastoFatura)}.</div>`;
 }
 
 // ── toast ──
