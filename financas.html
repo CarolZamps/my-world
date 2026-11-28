@@ -670,6 +670,12 @@ body {
 .modal-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
 .modal-row > * { min-width: 0; }
 input[type=date].modal-input, select.modal-input { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 44px; }
+.cc-card-cred { font-size: 11px; color: var(--c); margin-top: 6px; line-height: 1.45; }
+.cc-card-cred b { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.cc-total-geral.cred { background: var(--surface); border-color: var(--border); margin-top: -2px; }
+.cc-total-geral.cred span:last-child { color: var(--text); }
+.cc-item.cc-cred { border-style: dashed; }
+.cc-item.cc-cred .cc-item-val { color: var(--c); }
 .cc-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
 .cc-cat { padding: 6px 10px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; color: var(--text-dim); cursor: pointer; }
 .cc-cat.active { border-color: var(--c); color: var(--c); background: var(--c-soft); }
@@ -1633,16 +1639,19 @@ function itemNaFatura(it, mes) {
 }
 
 function totaisFatura(mes, cartao) {
-  let parc = 0, rec = 0, av = 0;
+  // créditos (valores negativos, ex.: pagamento em duplicidade) ficam fora dos gastos
+  let parc = 0, rec = 0, av = 0, cred = 0;
   ccItens.forEach(it => {
     if (cartao && it.cartao !== cartao) return;
     const s = itemNaFatura(it, mes);
     if (!s) return;
-    if (it.tipo === 'parcelado') parc += s.valor;
+    if (s.valor < 0) cred += s.valor;
+    else if (it.tipo === 'parcelado') parc += s.valor;
     else if (it.tipo === 'avulsa') av += s.valor;
     else rec += s.valor;
   });
-  return { parc, rec, av, total: parc + rec + av };
+  const total = parc + rec + av;
+  return { parc, rec, av, cred, total, aPagar: total + cred };
 }
 
 function fmtBRL2(v) {
@@ -1660,19 +1669,26 @@ function renderCartoes() {
     `Bradesco vence 06/${dd} · C6 vence 15/${dd}` + (ccOnline ? '' : ' · salvo neste aparelho');
 
   // visão geral por cartão
-  let geral = 0;
+  let geral = 0, geralPagar = 0, temCred = false;
   const cards = Object.entries(CARTOES).map(([k, c]) => {
     const t = totaisFatura(ccMes, k);
     geral += t.total;
+    geralPagar += Math.max(0, t.aPagar);
+    if (t.cred) temCred = true;
+    const credTxt = !t.cred ? '' : t.aPagar >= 0
+      ? `<div class="cc-card-cred">crédito <b>${fmtBRL2(t.cred)}</b> · a pagar <b>${fmtBRL2(t.aPagar)}</b></div>`
+      : `<div class="cc-card-cred">crédito <b>${fmtBRL2(t.cred)}</b> · fatura zerada<br>sobra de crédito <b>${fmtBRL2(-t.aPagar)}</b></div>`;
     return `<div class="cc-card" style="--k:${c.cor}">
       <div class="cc-card-name"><span class="cc-dot"></span>${c.nome}</div>
       <div class="cc-card-venc">vence dia ${c.venc}</div>
       <div class="cc-card-total">${fmtBRL2(t.total)}</div>
       <div class="cc-card-split">à vista <b>${fmtBRL2(t.av)}</b><br>parcelas <b>${fmtBRL2(t.parc)}</b><br>assinaturas <b>${fmtBRL2(t.rec)}</b></div>
+      ${credTxt}
     </div>`;
   }).join('');
   document.getElementById('cc-overview').innerHTML = cards +
-    `<div class="cc-total-geral"><span>Total desta fatura até agora</span><span>${fmtBRL2(geral)}</span></div>`;
+    `<div class="cc-total-geral"><span>Gastos desta fatura até agora</span><span>${fmtBRL2(geral)}</span></div>` +
+    (temCred ? `<div class="cc-total-geral cred"><span>A pagar, já com os créditos</span><span>${fmtBRL2(geralPagar)}</span></div>` : '');
 
   document.querySelectorAll('#cc-filter .cc-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.f === ccFiltro));
 
@@ -1682,7 +1698,7 @@ function renderCartoes() {
     .filter(x => x.s);
 
   // compras à vista — por data, mais recentes primeiro
-  const av = visiveis.filter(x => x.it.tipo === 'avulsa')
+  const av = visiveis.filter(x => x.it.tipo === 'avulsa' && x.s.valor >= 0)
     .sort((a, b) => String(b.it.data_compra || '').localeCompare(String(a.it.data_compra || '')));
   const totAv = av.reduce((a, x) => a + x.s.valor, 0);
   document.getElementById('cc-av-sub').textContent = av.length ? `${av.length} · ${fmtBRL2(totAv)}` : '';
@@ -1709,6 +1725,22 @@ function renderCartoes() {
       </button>
     </div>`;
   }).join('') : '<div class="cc-empty">Nenhuma compra à vista lançada nesta fatura</div>';
+  const creds = visiveis.filter(x => x.s.valor < 0);
+  if (creds.length) document.getElementById('cc-avulsas').innerHTML += creds.map(({ it, s }) => `
+    <div class="cc-item cc-cred" style="--k:${CARTOES[it.cartao].cor}">
+      <div class="cc-bar-k"></div>
+      <div class="cc-item-main">
+        <div class="cc-item-top">
+          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
+          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
+        </div>
+        <div class="cc-item-meta"><span>Crédito <span class="tag">· ${CARTOES[it.cartao].nome}</span></span><span>não conta como gasto</span></div>
+        ${obsInput(it)}
+      </div>
+      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>`).join('');
 
   // parcelados — ordenados pelos que terminam primeiro
   const parc = visiveis.filter(x => x.it.tipo === 'parcelado')
