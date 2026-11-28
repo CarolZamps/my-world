@@ -1492,9 +1492,10 @@ async function excluirCategoria() {
 
 // ── cartões: parcelados e assinaturas ──
 const CARTOES = {
-  // fecha = último dia de compra que ainda entra na fatura (aproximado pelas faturas)
-  bradesco: { nome: 'Bradesco', venc: 6,  fecha: 23, cor: '#FB7185' },
-  c6:       { nome: 'C6',       venc: 15, fecha: 7,  cor: '#93C5FD' },
+  // fecha = último dia de compra que ainda entra na fatura (= "melhor dia de compra" − 1)
+  // Bradesco: melhor dia 23 · C6: melhor dia 9
+  bradesco: { nome: 'Bradesco', venc: 6,  fecha: 22, cor: '#FB7185' },
+  c6:       { nome: 'C6',       venc: 15, fecha: 8,  cor: '#93C5FD' },
 };
 const MESES_CURTO = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const CC_CACHE_KEY = 'meu-cartoes-v3';
