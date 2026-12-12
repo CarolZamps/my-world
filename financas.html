@@ -703,6 +703,53 @@ input[type=month].modal-input { min-width: 0; -webkit-appearance: none; appearan
 .cc-alerta.atencao { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.3); }
 .cc-alerta.acima { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.35); }
 #obj-modal { max-height: 88dvh; overflow-y: auto; }
+/* ── aba Cartões, versão enxuta ── */
+.cc-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+.cc-hero-lbl { font-size: 12px; color: var(--text-dim); }
+.cc-hero-val { font-size: 30px; font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: -.03em; margin-top: 2px; }
+.cc-hero-pagar { font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
+.cc-hero-pagar b { color: var(--c); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.cc-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.cc-mini { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; text-align: left; transition: border-color .15s, opacity .15s; }
+.cc-mini.on { border-color: var(--c); }
+.cc-mini.off { opacity: .45; }
+.cc-mini-nome { font-size: 11.5px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+.cc-mini-nome i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.cc-mini b { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; }
+.cc-hero-alerta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-dim); margin-top: 12px; }
+.cc-hero-bar { flex: 0 0 64px; height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.cc-hero-bar i { display: block; height: 100%; background: var(--c); }
+.cc-hero-alerta.atencao .cc-hero-bar i { background: #FBBF24; }
+.cc-hero-alerta.acima { color: #FCA5A5; }
+.cc-hero-alerta.acima .cc-hero-bar i { background: var(--danger); }
+.cc-lancar { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; margin-bottom: 18px; border-radius: 14px; border: none; background: var(--c-soft); color: var(--c); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cc-sec2 { border-top: 1px solid var(--border); }
+.cc-sec2:last-child { border-bottom: 1px solid var(--border); }
+.cc-sec2-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 2px; background: none; border: none; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.cc-sec2-title { font-size: 14.5px; font-weight: 600; flex: 1; }
+.cc-sec2-sub { font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+.cc-chev { color: var(--text-faint); transition: transform .2s; flex-shrink: 0; }
+.cc-sec2.open .cc-chev { transform: rotate(90deg); }
+.cc-sec2-body { padding: 0 0 14px; }
+.cc-plain { padding: 2px 2px 4px; }
+.cc-row { border-radius: 10px; }
+.cc-row.open { background: var(--surface); }
+.cc-row-main { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 4px; background: none; border: none; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.cc-row-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.cc-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cc-row-desc { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-row-nota { color: var(--text-faint); font-size: 11px; }
+.cc-row-meta { font-size: 11.5px; color: var(--text-faint); }
+.cc-row-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: nowrap; }
+.cc-row-val.cred { color: var(--c); }
+.cc-row-det { padding: 0 10px 12px 21px; }
+.cc-row-extra { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+.cc-row-det .cc-obs { margin-left: -6px; }
+.cc-row-del { margin-top: 6px; background: none; border: 1px solid rgba(248,113,113,.3); color: var(--danger); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.cc-mais { background: none; border: none; color: var(--text-dim); font: inherit; font-size: 12.5px; padding: 6px 0 0; cursor: pointer; }
+.cc-ultima { color: var(--c); font-weight: 600; }
+.cc-rodape { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-dim); padding: 8px 4px 0; }
+.cc-rodape b { color: var(--text); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
 .cc-cat-row { display: grid; grid-template-columns: 96px 1fr 104px; gap: 10px; align-items: center; margin-bottom: 8px; }
 .cc-cat-row:last-child { margin-bottom: 0; }
 .cc-cat-nome { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -924,59 +971,7 @@ input[type=month].modal-input { min-width: 0; -webkit-appearance: none; appearan
   </div>
   <div class="cc-hint" id="fatura-hint">—</div>
 
-  <div class="cc-overview" id="cc-overview"></div>
-
-  <div class="cc-filter" id="cc-filter">
-    <div class="cc-chip active" data-f="todos" onclick="setCartaoFiltro('todos')">Todos</div>
-    <div class="cc-chip" data-f="bradesco" onclick="setCartaoFiltro('bradesco')">Bradesco</div>
-    <div class="cc-chip" data-f="c6" onclick="setCartaoFiltro('c6')">C6</div>
-  </div>
-
-  <button class="add-btn" style="margin-bottom:18px" onclick="openItemModal()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    Lançar compra ou assinatura
-  </button>
-
-  <div class="cc-section" id="cc-cat-sec">
-    <div class="cc-sec-head">
-      <span class="cc-sec-title">Por categoria</span>
-      <span class="cc-sec-sub" id="cc-cat-sub"></span>
-    </div>
-    <div id="cc-categorias"></div>
-  </div>
-
-  <div class="cc-section">
-    <div class="cc-sec-head">
-      <span class="cc-sec-title">Compras à vista</span>
-      <span class="cc-sec-sub" id="cc-av-sub">—</span>
-    </div>
-    <div id="cc-avulsas"></div>
-  </div>
-
-  <div class="cc-section">
-    <div class="cc-sec-head">
-      <span class="cc-sec-title">Parcelados</span>
-      <span class="cc-sec-sub" id="cc-parc-sub">—</span>
-    </div>
-    <div id="cc-parcelados"></div>
-  </div>
-
-  <div class="cc-section">
-    <div class="cc-sec-head">
-      <span class="cc-sec-title">Assinaturas</span>
-      <span class="cc-sec-sub" id="cc-rec-sub">—</span>
-    </div>
-    <div id="cc-recorrentes"></div>
-  </div>
-
-
-  <div class="cc-section" style="margin-top:24px">
-    <div class="cc-sec-head">
-      <span class="cc-sec-title">Próximas faturas</span>
-      <span class="cc-sec-sub">já comprometido</span>
-    </div>
-    <div class="cc-proj" id="cc-proj"></div>
-  </div>
+  <div id="cc-body"></div>
 </div>
 
 <!-- VIEW OBJETIVOS -->
@@ -1726,182 +1721,178 @@ function escHTML(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// seções recolhíveis da aba Cartões (lembra o que ficou aberto neste aparelho)
+const ccSecAbertas = (() => {
+  try { return new Set(JSON.parse(localStorage.getItem('cc-secoes') || '["cat"]')); }
+  catch (e) { return new Set(['cat']); }
+})();
+let ccItemAberto = null;
+let ccTodasCats = false;
+
+function toggleSec(k) {
+  if (ccSecAbertas.has(k)) ccSecAbertas.delete(k); else ccSecAbertas.add(k);
+  try { localStorage.setItem('cc-secoes', JSON.stringify([...ccSecAbertas])); } catch (e) {}
+  renderCartoes();
+}
+function toggleItem(id) {
+  ccItemAberto = ccItemAberto === String(id) ? null : String(id);
+  renderCartoes();
+}
+function filtrarCartao(k) { ccFiltro = ccFiltro === k ? 'todos' : k; renderCartoes(); }
+
+const CHEV = '<svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>';
+
+function secaoHTML(key, titulo, sub, conteudo) {
+  const aberta = ccSecAbertas.has(key);
+  return `<section class="cc-sec2 ${aberta ? 'open' : ''}">
+    <button class="cc-sec2-head" onclick="toggleSec('${key}')">
+      <span class="cc-sec2-title">${titulo}</span>
+      <span class="cc-sec2-sub">${sub}</span>
+      ${CHEV}
+    </button>
+    ${aberta ? `<div class="cc-sec2-body">${conteudo}</div>` : ''}
+  </section>`;
+}
+
+function dataCurta(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
+
+function linhaHTML(it, valor, meta, extra) {
+  const c = CARTOES[it.cartao];
+  const aberto = ccItemAberto === String(it.id);
+  const nota = it.observacao ? ' <span class="cc-row-nota" title="tem anotação">✎</span>' : '';
+  return `<div class="cc-row ${aberto ? 'open' : ''}">
+    <button class="cc-row-main" onclick="toggleItem('${it.id}')">
+      <span class="cc-row-dot" style="background:${c.cor}"></span>
+      <span class="cc-row-txt">
+        <span class="cc-row-desc">${escHTML(it.descricao)}${nota}</span>
+        <span class="cc-row-meta">${meta}</span>
+      </span>
+      <span class="cc-row-val ${valor < 0 ? 'cred' : ''}">${fmtBRL2(valor)}</span>
+    </button>
+    ${aberto ? `<div class="cc-row-det">
+      ${extra ? `<div class="cc-row-extra">${extra}</div>` : ''}
+      ${obsInput(it)}
+      <button class="cc-row-del" onclick="removerItem('${it.id}')">Remover</button>
+    </div>` : ''}
+  </div>`;
+}
+
+function alertaCompacto(gasto) {
+  if (!plano || !plano.objetivos.length) return '';
+  const a = F.alertaFatura(gasto, plano.limite);
+  if (a.nivel === 'sem_limite') return `<div class="cc-hero-alerta acima">Sem espaço para cartões no plano atual · ver Objetivos</div>`;
+  const pct = Math.round(a.pct * 100);
+  const txt = a.nivel === 'acima'
+    ? `${pct}% do gasto máximo · passou ${fmtBRL2(gasto - plano.limite)}`
+    : `${pct}% do gasto máximo · restam ${fmtBRL2(plano.limite - gasto)}`;
+  return `<div class="cc-hero-alerta ${a.nivel}"><span class="cc-hero-bar"><i style="width:${Math.min(100, pct)}%"></i></span>${txt}</div>`;
+}
+
 function renderCartoes() {
   const [y, mo] = ccMes.split('-').map(Number);
-  document.getElementById('fatura-label').textContent = `Fatura de ${MESES_PT[mo-1]} ${y}`;
-  const dd = String(mo).padStart(2,'0');
+  document.getElementById('fatura-label').textContent = `Fatura de ${MESES_PT[mo - 1]} ${y}`;
+  const dd = String(mo).padStart(2, '0');
   document.getElementById('fatura-hint').textContent =
     `Bradesco vence 06/${dd} · C6 vence 15/${dd}` + (ccOnline ? '' : ' · salvo neste aparelho');
 
-  // visão geral por cartão
-  let geral = 0, geralPagar = 0, temCred = false;
-  const cards = Object.entries(CARTOES).map(([k, c]) => {
+  // ── resumo ──
+  let geral = 0, geralPagar = 0, cred = 0;
+  const minis = Object.entries(CARTOES).map(([k, c]) => {
     const t = totaisFatura(ccMes, k);
-    geral += t.total;
-    geralPagar += Math.max(0, t.aPagar);
-    if (t.cred) temCred = true;
-    const credTxt = !t.cred ? '' : t.aPagar >= 0
-      ? `<div class="cc-card-cred">crédito <b>${fmtBRL2(t.cred)}</b> · a pagar <b>${fmtBRL2(t.aPagar)}</b></div>`
-      : `<div class="cc-card-cred">crédito <b>${fmtBRL2(t.cred)}</b> · fatura zerada<br>sobra de crédito <b>${fmtBRL2(-t.aPagar)}</b></div>`;
-    return `<div class="cc-card" style="--k:${c.cor}">
-      <div class="cc-card-name"><span class="cc-dot"></span>${c.nome}</div>
-      <div class="cc-card-venc">vence dia ${c.venc}</div>
-      <div class="cc-card-total">${fmtBRL2(t.total)}</div>
-      <div class="cc-card-split">à vista <b>${fmtBRL2(t.av)}</b><br>parcelas <b>${fmtBRL2(t.parc)}</b><br>assinaturas <b>${fmtBRL2(t.rec)}</b></div>
-      ${credTxt}
-    </div>`;
+    geral += t.total; geralPagar += Math.max(0, t.aPagar); cred += t.cred;
+    const ativo = ccFiltro === k ? 'on' : ccFiltro !== 'todos' ? 'off' : '';
+    return `<button class="cc-mini ${ativo}" onclick="filtrarCartao('${k}')">
+      <span class="cc-mini-nome"><i style="background:${c.cor}"></i>${c.nome}</span>
+      <b>${fmtBRL2(t.total)}</b>
+    </button>`;
   }).join('');
-  document.getElementById('cc-overview').innerHTML = cards +
-    `<div class="cc-total-geral"><span>Gastos desta fatura até agora</span><span>${fmtBRL2(geral)}</span></div>` +
-    (temCred ? `<div class="cc-total-geral cred"><span>A pagar, já com os créditos</span><span>${fmtBRL2(geralPagar)}</span></div>` : '') +
-    alertaCartoesHTML(geral);
-
-  document.querySelectorAll('#cc-filter .cc-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.f === ccFiltro));
+  document.getElementById('cc-body').innerHTML = `
+    <div class="cc-hero">
+      <div class="cc-hero-lbl">Gastos da fatura</div>
+      <div class="cc-hero-val">${fmtBRL2(geral)}</div>
+      ${cred ? `<div class="cc-hero-pagar">A pagar <b>${fmtBRL2(geralPagar)}</b> · crédito de ${fmtBRL2(-cred)} aplicado</div>` : ''}
+      <div class="cc-minis">${minis}</div>
+      ${alertaCompacto(geral)}
+    </div>
+    <button class="cc-lancar" onclick="openItemModal()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Lançar compra
+    </button>
+    <div id="cc-secoes"></div>`;
 
   const visiveis = ccItens
     .filter(it => ccFiltro === 'todos' || it.cartao === ccFiltro)
     .map(it => ({ it, s: itemNaFatura(it, ccMes) }))
     .filter(x => x.s);
+  const soma = arr => arr.reduce((a, x) => a + x.s.valor, 0);
+  const filtroTxt = ccFiltro === 'todos' ? '' : ` · só ${CARTOES[ccFiltro].nome}`;
 
-  // gastos por categoria (à vista + parcelas + assinaturas), créditos de fora
+  // ── por categoria ──
   const porCat = {};
   visiveis.filter(x => x.s.valor > 0).forEach(({ it, s }) => {
-    const k = it.categoria || (it.tipo === 'recorrente' ? 'Assinaturas' : it.tipo === 'parcelado' ? 'Compras' : 'Outros');
+    const k = it.categoria || (it.tipo === 'recorrente' ? 'Assinaturas' : 'Compras');
     porCat[k] = (porCat[k] || 0) + s.valor;
   });
   const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
   const maxCat = cats.length ? cats[0][1] : 1;
   const totCat = cats.reduce((a, [, v]) => a + v, 0);
-  document.getElementById('cc-cat-sub').textContent = cats.length ? `${cats.length} categorias` : '';
-  document.getElementById('cc-categorias').innerHTML = cats.length ? `<div class="cc-proj">${cats.map(([k, v]) => `
+  const catsVis = ccTodasCats ? cats : cats.slice(0, 5);
+  const catHTML = cats.length ? catsVis.map(([k, v]) => `
     <div class="cc-cat-row ${k === 'Cachorras' ? 'destaque' : ''}">
       <span class="cc-cat-nome">${k === 'Cachorras' ? '🐾 ' : ''}${escHTML(k)}</span>
       <div class="cc-proj-bar"><div style="width:${v / maxCat * 100}%;background:${k === 'Cachorras' ? '#FB923C' : 'var(--c)'}"></div></div>
       <span class="cc-proj-val">${fmtBRL2(v)}<small>${Math.round(v / totCat * 100)}%</small></span>
-    </div>`).join('')}</div>` : '<div class="cc-empty">Nada lançado nesta fatura ainda</div>';
+    </div>`).join('') + (cats.length > 5 ? `<button class="cc-mais" onclick="ccTodasCats=!ccTodasCats; renderCartoes()">${ccTodasCats ? 'Mostrar menos' : `Ver todas (+${cats.length - 5})`}</button>` : '')
+    : '<div class="cc-empty">Nada lançado nesta fatura</div>';
 
-  // compras à vista — por data, mais recentes primeiro
+  // ── compras à vista (e créditos no fim) ──
   const av = visiveis.filter(x => x.it.tipo === 'avulsa' && x.s.valor >= 0)
     .sort((a, b) => String(b.it.data_compra || '').localeCompare(String(a.it.data_compra || '')));
-  const totAv = av.reduce((a, x) => a + x.s.valor, 0);
-  document.getElementById('cc-av-sub').textContent = av.length ? `${av.length} · ${fmtBRL2(totAv)}` : '';
-  let diaAnt = null;
-  document.getElementById('cc-avulsas').innerHTML = av.length ? av.map(({ it, s }) => {
-    const c = CARTOES[it.cartao];
-    const dia = it.data_compra || '';
-    const cab = dia !== diaAnt ? `<div class="cc-av-dia">${dia ? dia.split('-').reverse().slice(0, 2).join('/') : 'sem data'}</div>` : '';
-    diaAnt = dia;
-    return `${cab}<div class="cc-item" style="--k:${c.cor}">
-      <div class="cc-bar-k"></div>
-      <div class="cc-item-main">
-        <div class="cc-item-top">
-          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
-          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
-        </div>
-        <div class="cc-item-meta">
-          <span>${escHTML(it.categoria || 'Compra')} <span class="tag">· ${c.nome}</span></span>
-        </div>
-        ${obsInput(it)}
-      </div>
-      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>`;
-  }).join('') : '<div class="cc-empty">Nenhuma compra à vista lançada nesta fatura</div>';
   const creds = visiveis.filter(x => x.s.valor < 0);
-  if (creds.length) document.getElementById('cc-avulsas').innerHTML += creds.map(({ it, s }) => `
-    <div class="cc-item cc-cred" style="--k:${CARTOES[it.cartao].cor}">
-      <div class="cc-bar-k"></div>
-      <div class="cc-item-main">
-        <div class="cc-item-top">
-          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
-          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
-        </div>
-        <div class="cc-item-meta"><span>Crédito <span class="tag">· ${CARTOES[it.cartao].nome}</span></span><span>não conta como gasto</span></div>
-        ${obsInput(it)}
-      </div>
-      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>`).join('');
+  const avHTML = av.map(({ it, s }) => linhaHTML(it, s.valor,
+      [dataCurta(it.data_compra), escHTML(it.categoria || 'Compra')].filter(Boolean).join(' · ')))
+    .concat(creds.map(({ it, s }) => linhaHTML(it, s.valor, 'crédito · não conta como gasto')))
+    .join('') || '<div class="cc-empty">Nenhuma compra à vista lançada</div>';
 
-  // parcelados — ordenados pelos que terminam primeiro
+  // ── parcelados ──
   const parc = visiveis.filter(x => x.it.tipo === 'parcelado')
     .sort((a, b) => a.s.faltam - b.s.faltam || b.s.valor - a.s.valor);
-  const totParc = parc.reduce((a, x) => a + x.s.valor, 0);
   const totRest = parc.reduce((a, x) => a + x.s.restante, 0);
-  document.getElementById('cc-parc-sub').textContent = `${fmtBRL2(totParc)}/mês`;
-  document.getElementById('cc-parcelados').innerHTML = parc.length ? parc.map(({ it, s }) => {
-    const c = CARTOES[it.cartao];
-    const pct = Math.round(s.n / it.total_parcelas * 100);
-    const fimTxt = s.faltam === 0
-      ? '<span class="cc-badge">última</span>'
-      : `faltam ${s.faltam} · ${fmtBRL2(s.restante)} · até ${mesCurto(s.fim)}`;
-    return `<div class="cc-item ${s.faltam === 0 ? 'ultima' : ''}" style="--k:${c.cor}">
-      <div class="cc-bar-k"></div>
-      <div class="cc-item-main">
-        <div class="cc-item-top">
-          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
-          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
-        </div>
-        <div class="cc-item-meta">
-          <span>${s.n}/${it.total_parcelas} <span class="tag">· ${c.nome}</span></span>
-          <span>${fimTxt}</span>
-        </div>
-        <div class="cc-prog"><div style="width:${pct}%"></div></div>
-        ${obsInput(it)}
-      </div>
-      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>`;
-  }).join('') + `<div class="cc-item-meta" style="padding:2px 4px 0"><span>Saldo devedor depois desta fatura</span><span style="font-family:'JetBrains Mono',monospace;color:var(--text)">${fmtBRL2(totRest)}</span></div>`
-    : '<div class="cc-empty">Nenhuma parcela nesta fatura</div>';
+  const parcHTML = parc.map(({ it, s }) => linhaHTML(it, s.valor,
+      `${s.n}/${it.total_parcelas} · ${s.faltam === 0 ? '<span class="cc-ultima">última</span>' : 'até ' + mesCurto(s.fim)}`,
+      s.faltam ? `Faltam ${s.faltam} ${s.faltam === 1 ? 'parcela' : 'parcelas'} · ${fmtBRL2(s.restante)} até ${mesCurto(s.fim)}` : 'Última parcela 🎉'))
+    .join('') + (parc.length ? `<div class="cc-rodape">Ainda a pagar em parcelas depois desta fatura <b>${fmtBRL2(totRest)}</b></div>` : '')
+    || '<div class="cc-empty">Nenhuma parcela nesta fatura</div>';
 
-  // recorrentes
+  // ── assinaturas ──
   const rec = visiveis.filter(x => x.it.tipo === 'recorrente').sort((a, b) => b.s.valor - a.s.valor);
-  const totRec = rec.reduce((a, x) => a + x.s.valor, 0);
-  document.getElementById('cc-rec-sub').textContent = `${fmtBRL2(totRec)}/mês · ${fmtBRL2(totRec * 12)}/ano`;
-  document.getElementById('cc-recorrentes').innerHTML = rec.length ? rec.map(({ it, s }) => {
-    const c = CARTOES[it.cartao];
-    return `<div class="cc-item" style="--k:${c.cor}">
-      <div class="cc-bar-k"></div>
-      <div class="cc-item-main">
-        <div class="cc-item-top">
-          <span class="cc-item-desc">${escHTML(it.descricao)}</span>
-          <span class="cc-item-val">${fmtBRL2(s.valor)}</span>
-        </div>
-        <div class="cc-item-meta">
-          <span>${escHTML(it.categoria || 'Assinatura')} <span class="tag">· ${c.nome}</span></span>
-          <span>todo mês</span>
-        </div>
-        ${obsInput(it)}
-      </div>
-      <button class="cc-del" onclick="removerItem('${it.id}')" aria-label="Remover">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>`;
-  }).join('') : '<div class="cc-empty">Nenhuma assinatura</div>';
+  const totRec = soma(rec);
+  const recHTML = rec.map(({ it, s }) => linhaHTML(it, s.valor, escHTML(it.categoria || 'Assinatura'),
+      `${fmtBRL2(s.valor * 12)} por ano`))
+    .join('') || '<div class="cc-empty">Nenhuma assinatura</div>';
 
-  // projeção das próximas 6 faturas
+  // ── próximas faturas ──
   const meses = Array.from({ length: 6 }, (_, i) => addMes(ccMes, i));
   const proj = meses.map(m => {
-    const per = Object.keys(CARTOES)
-      .filter(k => ccFiltro === 'todos' || k === ccFiltro)
+    const per = Object.keys(CARTOES).filter(k => ccFiltro === 'todos' || k === ccFiltro)
       .map(k => ({ k, v: totaisFatura(m, k).total }));
     return { m, per, tot: per.reduce((a, p) => a + p.v, 0) };
   });
   const max = Math.max(...proj.map(p => p.tot), 1);
-  document.getElementById('cc-proj').innerHTML = proj.map(p => `
+  const projHTML = proj.map(p => `
     <div class="cc-proj-row">
       <span class="cc-proj-mes">${mesCurto(p.m)}</span>
       <div class="cc-proj-bar">${p.per.filter(x => x.v > 0).map(x =>
-        `<div style="width:${x.v / max * 100}%;background:${CARTOES[x.k].cor}" title="${CARTOES[x.k].nome}: ${fmtBRL2(x.v)}"></div>`).join('')}</div>
+        `<div style="width:${x.v / max * 100}%;background:${CARTOES[x.k].cor}"></div>`).join('')}</div>
       <span class="cc-proj-val">${fmtBRL2(p.tot)}</span>
-    </div>`).join('') +
-    `<div class="cc-legend">${Object.entries(CARTOES).filter(([k]) => ccFiltro === 'todos' || k === ccFiltro)
-      .map(([, c]) => `<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join('')}
-      <span style="color:var(--text-faint)">tudo o que já foi lançado em cada fatura</span></div>`;
+    </div>`).join('');
+
+  document.getElementById('cc-secoes').innerHTML =
+    secaoHTML('cat', 'Por categoria', `${cats.length}${filtroTxt}`, `<div class="cc-plain">${catHTML}</div>`) +
+    secaoHTML('av', 'Compras à vista', `${av.length} · ${fmtBRL2(soma(av))}`, avHTML) +
+    secaoHTML('parc', 'Parcelados', `${parc.length} · ${fmtBRL2(soma(parc))}`, parcHTML) +
+    secaoHTML('rec', 'Assinaturas', `${rec.length} · ${fmtBRL2(totRec)}/mês`, recHTML) +
+    secaoHTML('proj', 'Próximas faturas', 'já comprometido', `<div class="cc-plain">${projHTML}</div>`);
 }
 
 function navFatura(dir) { ccMes = addMes(ccMes, dir); renderCartoes(); }
