@@ -703,6 +703,11 @@ input[type=month].modal-input { min-width: 0; -webkit-appearance: none; appearan
 .cc-alerta.atencao { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.3); }
 .cc-alerta.acima { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.35); }
 #obj-modal { max-height: 88dvh; overflow-y: auto; }
+.cc-cat-row { display: grid; grid-template-columns: 96px 1fr 104px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.cc-cat-row:last-child { margin-bottom: 0; }
+.cc-cat-nome { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-cat-row.destaque .cc-cat-nome { color: #FB923C; font-weight: 600; }
+.cc-cat-row .cc-proj-val small { display: block; font-size: 10px; color: var(--text-faint); }
 .cc-card-cred { font-size: 11px; color: var(--c); margin-top: 6px; line-height: 1.45; }
 .cc-card-cred b { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
 .cc-total-geral.cred { background: var(--surface); border-color: var(--border); margin-top: -2px; }
@@ -929,6 +934,14 @@ input[type=month].modal-input { min-width: 0; -webkit-appearance: none; appearan
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     Lançar compra ou assinatura
   </button>
+
+  <div class="cc-section" id="cc-cat-sec">
+    <div class="cc-sec-head">
+      <span class="cc-sec-title">Por categoria</span>
+      <span class="cc-sec-sub" id="cc-cat-sub"></span>
+    </div>
+    <div id="cc-categorias"></div>
+  </div>
 
   <div class="cc-section">
     <div class="cc-sec-head">
@@ -1604,7 +1617,7 @@ let ccLoaded = false;
 let ccFiltro = 'todos';
 let ccMes = faturaPadrao();
 const itemForm = { cartao: 'bradesco', tipo: 'avulsa', categoria: null };
-const CATEGORIAS_CC = ['Mercado','Restaurante','Delivery','Transporte','Farmácia','Saúde','Pets','Casa','Roupas','Beleza','Lazer','Educação','Compras','Outros'];
+const CATEGORIAS_CC = ['Mercado','Restaurante','Delivery','Transporte','Farmácia','Saúde','Cachorras','Casa','Roupas','Beleza','Lazer','Educação','Compras','Outros'];
 
 // fatura em que uma compra feita em `dataISO` cai, pelo dia de fechamento do cartão
 function faturaDaCompra(cartao, dataISO) {
@@ -1747,6 +1760,23 @@ function renderCartoes() {
     .filter(it => ccFiltro === 'todos' || it.cartao === ccFiltro)
     .map(it => ({ it, s: itemNaFatura(it, ccMes) }))
     .filter(x => x.s);
+
+  // gastos por categoria (à vista + parcelas + assinaturas), créditos de fora
+  const porCat = {};
+  visiveis.filter(x => x.s.valor > 0).forEach(({ it, s }) => {
+    const k = it.categoria || (it.tipo === 'recorrente' ? 'Assinaturas' : it.tipo === 'parcelado' ? 'Compras' : 'Outros');
+    porCat[k] = (porCat[k] || 0) + s.valor;
+  });
+  const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
+  const maxCat = cats.length ? cats[0][1] : 1;
+  const totCat = cats.reduce((a, [, v]) => a + v, 0);
+  document.getElementById('cc-cat-sub').textContent = cats.length ? `${cats.length} categorias` : '';
+  document.getElementById('cc-categorias').innerHTML = cats.length ? `<div class="cc-proj">${cats.map(([k, v]) => `
+    <div class="cc-cat-row ${k === 'Cachorras' ? 'destaque' : ''}">
+      <span class="cc-cat-nome">${k === 'Cachorras' ? '🐾 ' : ''}${escHTML(k)}</span>
+      <div class="cc-proj-bar"><div style="width:${v / maxCat * 100}%;background:${k === 'Cachorras' ? '#FB923C' : 'var(--c)'}"></div></div>
+      <span class="cc-proj-val">${fmtBRL2(v)}<small>${Math.round(v / totCat * 100)}%</small></span>
+    </div>`).join('')}</div>` : '<div class="cc-empty">Nada lançado nesta fatura ainda</div>';
 
   // compras à vista — por data, mais recentes primeiro
   const av = visiveis.filter(x => x.it.tipo === 'avulsa' && x.s.valor >= 0)
