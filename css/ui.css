@@ -1,0 +1,90 @@
+/*
+ * Componentes globais do Meu Mundo: barra do topo, botão de voltar e abas.
+ * Cada página define a própria cor de destaque em --accent (ou --c);
+ * a aba ativa usa essa cor.
+ */
+
+/* ── barra do topo: voltar (só ícone) + nome da seção ── */
+.ui-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 12px;
+  position: relative;
+  z-index: 5;
+}
+
+.ui-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #2A2735);
+  background: var(--surface, #18161F);
+  color: var(--text-dim, #8B8595);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.ui-back svg { width: 18px; height: 18px; }
+.ui-back:hover { border-color: var(--accent, var(--c, #6C8EFF)); color: var(--accent, var(--c, #6C8EFF)); }
+
+.ui-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--text, #F5F3F7);
+}
+
+/* ── abas: um seletor só, no topo, em todas as páginas ── */
+.ui-tabs.ui-tabs {
+  position: static;
+  inset: auto;
+  transform: none;
+  width: auto;
+  z-index: auto;
+  display: flex;
+  gap: 0;
+  background: var(--surface, #18161F);
+  border: 1px solid var(--border, #2A2735);
+  border-radius: 12px;
+  padding: 3px;
+  margin: 0 0 20px;
+  max-width: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: none;
+}
+.ui-tabs.ui-tabs::-webkit-scrollbar { display: none; }
+
+.ui-tabs .ui-tab {
+  flex: 1;
+  display: block;
+  padding: 8px 6px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--text-dim, #8B8595);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.ui-tabs .ui-tab svg { display: none; }
+.ui-tabs .ui-tab.active {
+  background: var(--accent-soft, var(--c-soft, rgba(108, 142, 255, .12)));
+  color: var(--accent, var(--c, #6C8EFF));
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .ui-topbar { padding: 28px 0 14px; }
+  .ui-title { font-size: 20px; }
+  .ui-tabs .ui-tab { font-size: 14.5px; padding: 10px 14px; }
+}

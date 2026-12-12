@@ -695,15 +695,36 @@
   }
 
 </style>
+<link rel="stylesheet" href="/css/ui.css">
+
+<style>
+  /* estas páginas não têm margem lateral no body */
+  .ui-topbar, .ui-tabs.ui-tabs { margin-left: 20px; margin-right: 20px; }
+  body { padding-bottom: 32px; }
+</style>
+
 </head>
 <body>
+<div class="ui-topbar">
+  <a href="/" class="ui-back" aria-label="Voltar para o início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </a>
+  <span class="ui-title">Treino</span>
+</div>
+<nav class="nav ui-tabs">
+  <button class="nav-btn ui-tab active" data-view="treino">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7L6 17M18 7L18 17M3 12L21 12"/></svg>
+    Treino
+  </button>
+  <button class="nav-btn ui-tab" data-view="historico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V12L14.5 14.5M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z"/></svg>
+    Histórico
+  </button>
+</nav>
+
 
 <div class="view active" id="view-treino">
   <header class="header">
-    <a href="/" style="display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:13px;font-weight:500;margin-bottom:10px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      Início
-    </a>
     <div class="eyebrow" id="today-eyebrow">Hoje</div>
     <h1>
       <span id="day-name">—</span> <span id="day-date" class="day-date">—</span><br>
@@ -757,16 +778,6 @@
   <div class="history-content" id="history-content"></div>
 </div>
 
-<nav class="nav">
-  <button class="nav-btn active" data-view="treino">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7L6 17M18 7L18 17M3 12L21 12"/></svg>
-    Treino
-  </button>
-  <button class="nav-btn" data-view="historico">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V12L14.5 14.5M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z"/></svg>
-    Histórico
-  </button>
-</nav>
 
 <script>
 // ============================================

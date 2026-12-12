@@ -671,15 +671,48 @@
     body { max-width: 760px; }
   }
 </style>
+<link rel="stylesheet" href="/css/ui.css">
+
+<style>
+  /* estas páginas não têm margem lateral no body */
+  .ui-topbar, .ui-tabs.ui-tabs { margin-left: 20px; margin-right: 20px; }
+  body { padding-bottom: 32px; }
+</style>
+
 </head>
 <body>
+<div class="ui-topbar">
+  <a href="/" class="ui-back" aria-label="Voltar para o início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </a>
+  <span class="ui-title">Dieta</span>
+</div>
+<nav class="nav ui-tabs">
+  <button class="nav-btn ui-tab active" data-view="dieta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+    Hoje
+  </button>
+  <button class="nav-btn ui-tab" data-view="compras">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Compras
+  </button>
+  <button class="nav-btn ui-tab" data-view="receitas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+    Receitas
+  </button>
+  <button class="nav-btn ui-tab" data-view="substituicoes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    Trocas
+  </button>
+  <button class="nav-btn ui-tab" data-view="historico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V12L14.5 14.5M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z"/></svg>
+    Histórico
+  </button>
+</nav>
+
 
 <div class="view active" id="view-dieta">
   <header class="header">
-    <a href="/" class="back-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      Início
-    </a>
     <div class="eyebrow">Dieta &amp; alimentação · Protocolo Detox 7D</div>
     <h1><span id="day-name">—</span> <span class="day-date" id="day-date">—</span><br><span class="focus" id="day-focus">Seu plano de hoje</span></h1>
     <div id="plano-meta"></div>
@@ -723,10 +756,6 @@
 
 <div class="view" id="view-compras">
   <header class="header">
-    <a href="/" class="back-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      Início
-    </a>
     <div class="eyebrow">Dieta &amp; alimentação</div>
     <h1><span class="focus" style="font-style:normal">Lista de compras</span></h1>
   </header>
@@ -735,10 +764,6 @@
 
 <div class="view" id="view-receitas">
   <header class="header">
-    <a href="/" class="back-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      Início
-    </a>
     <div class="eyebrow">Dieta &amp; alimentação</div>
     <h1><span class="focus" style="font-style:normal">Receitas</span></h1>
   </header>
@@ -747,10 +772,6 @@
 
 <div class="view" id="view-substituicoes">
   <header class="header">
-    <a href="/" class="back-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      Início
-    </a>
     <div class="eyebrow">Dieta &amp; alimentação</div>
     <h1><span class="focus" style="font-style:normal">Trocas</span></h1>
   </header>
@@ -759,10 +780,6 @@
 
 <div class="view" id="view-historico">
   <header class="header">
-    <a href="/" class="back-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      Início
-    </a>
     <div class="eyebrow">Dieta &amp; alimentação</div>
     <h1><span class="focus" style="font-style:normal">Histórico</span></h1>
   </header>
@@ -791,28 +808,6 @@
   <div class="history-content" id="history-content"></div>
 </div>
 
-<nav class="nav">
-  <button class="nav-btn active" data-view="dieta">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
-    Hoje
-  </button>
-  <button class="nav-btn" data-view="compras">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    Compras
-  </button>
-  <button class="nav-btn" data-view="receitas">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-    Receitas
-  </button>
-  <button class="nav-btn" data-view="substituicoes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-    Trocas
-  </button>
-  <button class="nav-btn" data-view="historico">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V12L14.5 14.5M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z"/></svg>
-    Histórico
-  </button>
-</nav>
 
 <script>
 // ============================================

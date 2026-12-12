@@ -407,7 +407,10 @@ h1 em {
     }
   }
 
+.wl-back { position: absolute; top: 20px; left: 0; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
 </style>
+<link rel="stylesheet" href="/css/ui.css">
+
 </head>
 <body>
 
@@ -416,9 +419,8 @@ h1 em {
 <div class="sparkle-container" id="sparks"></div>
 
 <header class="header">
-  <a class="back-btn" href="/">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-    voltar
+  <a class="ui-back wl-back" href="/" aria-label="Voltar para o início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
   </a>
   <span class="moon">🌙</span>
   <h1>seus <em>desejos</em></h1>
